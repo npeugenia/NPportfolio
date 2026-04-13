@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Liquid Crystal–style text (matches shader palette: blue / teal / amber / purple / green) ── */
+@keyframes liquid-crystal-gradient {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes liquid-crystal-hue {
+  0%,
+  100% {
+    filter: hue-rotate(0deg) saturate(1.05);
+  }
+  50% {
+    filter: hue-rotate(18deg) saturate(1.15);
+  }
+}
+
+.liquid-crystal-text {
+  background: linear-gradient(
+    90deg,
+    #4fa3e8,
+    #2ab888,
+    #ef9f27,
+    #a78bfa,
+    #72c13a,
+    #4fa3e8,
+    #2ab888
+  );
+  background-size: 280% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: liquid-crystal-gradient 5.5s ease-in-out infinite,
+    liquid-crystal-hue 11s ease-in-out infinite;
+}
+
+/* Même palette que .liquid-crystal-text, sans animation (texte figé) */
+.liquid-crystal-text-static {
+  background: linear-gradient(
+    90deg,
+    #4fa3e8,
+    #2ab888,
+    #ef9f27,
+    #a78bfa,
+    #72c13a,
+    #4fa3e8,
+    #2ab888
+  );
+  background-size: 280% 100%;
+  background-position: 42% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Texte chrome / métal — neutre, sans animation (titres carousel, etc.) */
+.chrome-text {
+  background: linear-gradient(
+    155deg,
+    #333 0%,
+    #555 12%,
+    #222 24%,
+    #666 36%,
+    #111 46%,
+    #444 56%,
+    #333 68%,
+    #555 80%,
+    #222 90%,
+    #444 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.3));
+}
+
+.liquid-crystal-text-inline {
+  display: inline;
+}
+
+.liquid-crystal-char {
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    #4fa3e8,
+    #2ab888,
+    #ef9f27,
+    #a78bfa,
+    #72c13a,
+    #4fa3e8
+  );
+  background-size: 280% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: liquid-crystal-gradient 5.5s ease-in-out infinite,
+    liquid-crystal-hue 11s ease-in-out infinite;
+}
